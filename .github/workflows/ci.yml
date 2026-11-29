@@ -2,9 +2,9 @@ name: WA-hook CI Pipeline
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "Main", "main" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "Main", "main" ]
 
 jobs:
   build:
@@ -25,3 +25,6 @@ jobs:
 
     - name: Verify TypeScript Build
       run: npm run build
+
+    - name: Run regression tests
+      run: npm test

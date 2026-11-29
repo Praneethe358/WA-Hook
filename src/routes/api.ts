@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { Router, Request, Response } from 'express';
 
 export const apiRouter = Router();
@@ -24,7 +25,7 @@ apiRouter.post('/:version/:phoneNumberId/messages', (req: Request, res: Response
     ],
     messages: [
       {
-        id: `wamid.hbgl_${Date.now()}_mock`,
+        id: `wamid.hbgl_${randomUUID()}_mock`,
       },
     ],
   });

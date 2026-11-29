@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { Router, Request, Response } from 'express';
 import { RUNTIME_CONFIG } from '../config';
 
@@ -55,7 +56,7 @@ simulatorRouter.post('/simulator/trigger', async (req: Request, res: Response) =
               messages: [
                 {
                   from: senderNumber,
-                  id: `wamid.mock_${Date.now()}`,
+                  id: `wamid.mock_${randomUUID()}`,
                   timestamp: timestamp,
                   type: type,
                   ...(type === 'text' && { text: { body: message } }),
